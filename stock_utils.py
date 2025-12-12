@@ -1,6 +1,12 @@
 import yfinance as yf
 import file_utils
 import Errors
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+FILEPATH = os.getenv("DATA_PATH")
 
 def get_stock_price(symbol: str):
   ticker = yf.Ticker(symbol)
@@ -21,10 +27,8 @@ def check_if_stock_exists(symbol: str):
 def track_stock(symbol: str):
   if not check_if_stock_exists(symbol):
     raise Errors.StockNotFoundError(symbol)
-
-  filepath = "./stocks.json"
   
-  stocks = file_utils.read_json(filepath)
+  stocks = file_utils.read_json(FILEPATH)
   
   if stocks == None:
     stocks = []
@@ -35,12 +39,10 @@ def track_stock(symbol: str):
   
   stocks.append(symbol)
   
-  file_utils.write_json(filepath, stocks)
+  file_utils.write_json(FILEPATH, stocks)
 
-def get_tracked_stocks_prices():
-  filepath = "./stocks.json"
-  
-  stocks = file_utils.read_json(filepath)
+def get_tracked_stocks_prices(): 
+  stocks = file_utils.read_json(FILEPATH)
   
   stock_prices = {}
   
