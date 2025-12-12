@@ -32,5 +32,12 @@ async def track(ctx, symbol: str):
   except Exception as e:
     await ctx.send(e)
   
+@bot.command()
+async def trackedPrices(ctx):
+  stock_prices = stock_utils.get_tracked_stocks_prices()
+  
+  for stock, price in stock_prices.items():
+    await ctx.send(f'${stock} is now trading at {price}$')
+
 # Run the bot
 bot.run(DISCORD_TOKEN)

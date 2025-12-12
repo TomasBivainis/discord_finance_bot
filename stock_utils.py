@@ -37,6 +37,18 @@ def track_stock(symbol: str):
   
   file_utils.write_json(filepath, stocks)
 
+def get_tracked_stocks_prices():
+  filepath = "./stocks.json"
+  
+  stocks = file_utils.read_json(filepath)
+  
+  stock_prices = {}
+  
+  for stock in stocks:
+    stock_prices[stock] = get_stock_price(stock)
+  
+  return stock_prices
+  
 if __name__ == "__main__":
   stocks = ["AVGO", "LULU", "GALBAM"]
   
