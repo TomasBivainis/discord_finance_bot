@@ -17,7 +17,5 @@ This is a bot meant to provide economics/finance relevant information in your di
 
 ## Current
 
-- Round the stock price
 - Get the actual currency
 - Add feature to remove a stock from being tracked
-- Fix the copy paste of `filepath` in file_utils

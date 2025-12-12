@@ -47,7 +47,7 @@ def get_tracked_stocks_prices():
   stock_prices = {}
   
   for stock in stocks:
-    stock_prices[stock] = get_stock_price(stock)
+    stock_prices[stock] = round(get_stock_price(stock), 2)
   
   return stock_prices
   
