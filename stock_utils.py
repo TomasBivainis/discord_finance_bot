@@ -1,0 +1,45 @@
+import yfinance as yf
+import file_utils
+import Errors
+
+def get_stock_price(symbol: str):
+  ticker = yf.Ticker(symbol)
+  data = ticker.history(period="1d")
+  
+  if data.empty:
+    return None
+  
+  return data['Close'][0]
+
+def check_if_stock_exists(symbol: str):
+  ticker = yf.Ticker(symbol)
+  data = ticker.history(period="1d")
+  
+  return not data.empty
+
+
+def track_stock(symbol: str):
+  if not check_if_stock_exists(symbol):
+    raise Errors.StockNotFoundError(symbol)
+
+  filepath = "./stocks.json"
+  
+  stocks = file_utils.read_json(filepath)
+  
+  if stocks == None:
+    stocks = []
+  
+  for stock in stocks:
+    if stock == symbol:
+      raise Errors.StockAlreadyTrackedError(symbol)
+  
+  stocks.append(symbol)
+  
+  file_utils.write_json(filepath, stocks)
+
+if __name__ == "__main__":
+  stocks = ["AVGO", "LULU", "GALBAM"]
+  
+  for stock in stocks:
+    print(check_if_stock_exists(stock))
+  
