@@ -41,18 +41,24 @@ def track_stock(symbol: str):
   
   file_utils.write_json(FILEPATH, stocks)
 
+def get_stock_currency(symbol: str):
+  symbol = "AAPL"
+  ticker = yf.Ticker(symbol)
+
+  return ticker.fast_info["currency"]
+
 def get_tracked_stocks_prices(): 
   stocks = file_utils.read_json(FILEPATH)
   
   stock_prices = {}
   
   for stock in stocks:
-    stock_prices[stock] = round(get_stock_price(stock), 2)
+    stock_prices[stock] = f'{round(get_stock_price(stock), 2)} {get_stock_currency(stock)}'
   
   return stock_prices
   
 if __name__ == "__main__":
-  stocks = ["AVGO", "LULU", "GALBAM"]
+  stocks = ["AVGO", "LULU"]
   
   for stock in stocks:
     print(check_if_stock_exists(stock))

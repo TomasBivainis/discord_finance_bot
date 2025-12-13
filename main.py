@@ -19,10 +19,6 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 @bot.event
 async def on_ready():
   print(f"Logged in as {bot.user}")
-
-@bot.command()
-async def ping(ctx):
-  await ctx.send("Pong!")
   
 @bot.command()
 async def track(ctx, symbol: str):
@@ -33,11 +29,15 @@ async def track(ctx, symbol: str):
     await ctx.send(e)
   
 @bot.command()
-async def trackedPrices(ctx):
+async def prices(ctx):
   stock_prices = stock_utils.get_tracked_stocks_prices()
   
+  message = ""
+  
   for stock, price in stock_prices.items():
-    await ctx.send(f'${stock} is now trading at {price}$')
+    message += f'${stock} is now trading at {price}\n'
+    
+  await ctx.send(message)
 
 # Run the bot
 bot.run(DISCORD_TOKEN)

@@ -17,5 +17,4 @@ This is a bot meant to provide economics/finance relevant information in your di
 
 ## Current
 
-- Get the actual currency
 - Add feature to remove a stock from being tracked
