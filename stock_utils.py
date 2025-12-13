@@ -58,7 +58,7 @@ def get_stock_currency(symbol: str):
 
   return ticker.fast_info["currency"]
 
-def get_tracked_stocks_prices(): 
+def get_tracked_stock_prices(): 
   stocks = file_utils.read_json(FILEPATH)
   
   stock_prices = {}
@@ -68,6 +68,11 @@ def get_tracked_stocks_prices():
   
   return stock_prices
   
+def get_tracked_stock_list():
+  stocks = file_utils.read_json(FILEPATH)
+  
+  return stocks
+
 if __name__ == "__main__":
   stocks = ["AVGO", "LULU"]
   

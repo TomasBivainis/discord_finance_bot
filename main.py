@@ -24,7 +24,7 @@ async def on_ready():
 async def track(ctx, symbol: str):
   try:
     stock_utils.track_stock(symbol)
-    await ctx.send(f'{symbol} is now being tracked!')
+    await ctx.send(f'${symbol} is now being tracked!')
   except Exception as e:
     await ctx.send(e)
     
@@ -32,13 +32,27 @@ async def track(ctx, symbol: str):
 async def untrack(ctx, symbol: str):
   try:
     stock_utils.untrack_stock(symbol)
-    await ctx.send(f'{symbol} is no longer being tracked.')
+    await ctx.send(f'${symbol} is no longer being tracked.')
   except Exception as e:
     await ctx.send(e)
-  
+
+@bot.command()
+async def list(ctx):
+  try:
+    stocks = stock_utils.get_tracked_stock_list()
+    
+    message = "Currently tracked stocks:\n"
+    
+    for stock in stocks:
+      message += f'${stock}\n'
+    
+    await ctx.send(message)
+  except Exception as e:
+    await ctx.send(e)
+
 @bot.command()
 async def prices(ctx):
-  stock_prices = stock_utils.get_tracked_stocks_prices()
+  stock_prices = stock_utils.get_tracked_stock_prices()
   
   message = ""
   
