@@ -27,6 +27,14 @@ async def track(ctx, symbol: str):
     await ctx.send(f'{symbol} is now being tracked!')
   except Exception as e:
     await ctx.send(e)
+    
+@bot.command()
+async def untrack(ctx, symbol: str):
+  try:
+    stock_utils.untrack_stock(symbol)
+    await ctx.send(f'{symbol} is no longer being tracked.')
+  except Exception as e:
+    await ctx.send(e)
   
 @bot.command()
 async def prices(ctx):

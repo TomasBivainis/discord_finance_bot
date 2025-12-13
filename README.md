@@ -14,7 +14,3 @@ This is a bot meant to provide economics/finance relevant information in your di
 - Send tracked stock prices daily (2 times: opening and closing).
 - Send short summaries of daily news.
 - Send messages when stock prices cross some strike price.
-
-## Current
-
-- Add feature to remove a stock from being tracked

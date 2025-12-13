@@ -41,6 +41,17 @@ def track_stock(symbol: str):
   
   file_utils.write_json(FILEPATH, stocks)
 
+def untrack_stock(symbol: str):
+  stocks = file_utils.read_json(FILEPATH)
+  
+  try:
+    index = stocks.index(symbol)
+    stocks.pop(index)
+  except Exception:
+    raise Exception("Stock is not being tracked.")
+  
+  file_utils.write_json(FILEPATH, stocks)
+
 def get_stock_currency(symbol: str):
   symbol = "AAPL"
   ticker = yf.Ticker(symbol)
